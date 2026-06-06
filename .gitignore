@@ -1,0 +1,17 @@
+# Virtual Environments (This is usually the 10,000+ files culprit)
+venv/
+env/
+.venv/
+
+# Python Cache Files
+__pycache__/
+*.pyc
+*.pyo
+
+# Secrets & API Keys (CRITICAL: Do not delete these lines)
+.env
+.streamlit/secrets.toml
+
+# OS generated files
+.DS_Store
+Thumbs.db
