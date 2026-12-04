@@ -67,7 +67,7 @@ def analyze_form_schema(ocr_data: Dict[str, Any]) -> Dict[str, Any]:
             base64_image = encode_image(image_path)
             
             response = client.chat.completions.create(
-                model="llama-3.2-11b-vision-preview",
+                model="meta-llama/llama-4-scout-17b-16e-instruct",
                 messages=[
                     {"role": "system", "content": system_prompt},
                     {
@@ -89,7 +89,7 @@ def analyze_form_schema(ocr_data: Dict[str, Any]) -> Dict[str, Any]:
         else:
             # Text based model
             response = client.chat.completions.create(
-                model="llama-3.3-70b-specdec",
+                model="llama-3.3-70b-versatile",
                 messages=[
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": user_prompt}
@@ -153,7 +153,7 @@ def match_supporting_data_with_fields(form_fields: List[Dict[str, Any]], support
     
     try:
         response = client.chat.completions.create(
-            model="llama-3.3-70b-specdec",
+            model="llama-3.3-70b-versatile",
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt}
